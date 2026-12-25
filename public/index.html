@@ -1,0 +1,518 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniCRM & Helpdesk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f3f6f4;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --border-c: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --bg-body: #0b1116;
+            --bg-card: #151f28;
+            --text-main: #f1f5f9;
+            --border-c: #243240;
+            color: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            transition: 0.25s;
+        }
+
+            body.dark-mode .card, body.dark-mode .modal-content, body.dark-mode .top-nav {
+                background: var(--bg-card) !important;
+                color: var(--text-main) !important;
+                border-color: var(--border-c) !important;
+            }
+
+            body.dark-mode .table {
+                color: #e2e8f0;
+            }
+
+            body.dark-mode .table-light th {
+                background: #1e293b !important;
+                color: #f8fafc !important;
+            }
+
+        body.dark-mode .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .bg-body-secondary {
+            background-color: #1e293b !important;
+        }
+
+        body.dark-mode .form-control,
+        body.dark-mode .form-select {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+            body.dark-mode .form-control::placeholder {
+                color: #64748b !important;
+            }
+
+
+        .top-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-c);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-pill-btn {
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            transition: 0.2s;
+        }
+
+            .nav-pill-btn.active {
+                background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+                color: #fff;
+                box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+            }
+
+        .kpi-strip {
+            background: linear-gradient(120deg, #064e3b 0%, #047857 50%, #0f766e 100%);
+            border-radius: 20px;
+            color: #fff;
+            box-shadow: 0 14px 30px rgba(6, 78, 59, 0.2);
+        }
+
+        .kpi-box {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 14px 18px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s;
+        }
+
+            .kpi-box:hover {
+                transform: translateY(-3px);
+            }
+
+        .cust-card {
+            border: 1px solid var(--border-c);
+            border-radius: 16px;
+            background: var(--bg-card);
+            transition: all 0.22s ease;
+        }
+
+            .cust-card:hover {
+                transform: translateY(-5px);
+                border-color: #10b981;
+                box-shadow: 0 14px 28px rgba(16, 185, 129, 0.12);
+            }
+
+        .avatar-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #10b981, #0d9488);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            border: none;
+            color: #fff;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+            .btn-emerald:hover {
+                color: #fff;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 16px rgba(5,150,105,0.35);
+            }
+
+        .badge {
+            border-radius: 999px;
+            padding: 0.45em 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <!-- Màn hình Đăng nhập -->
+    <div id="authOverlay" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); z-index: 2000;">
+        <div class="card border-0 shadow-lg p-4" style="width: 100%; max-width: 400px; border-radius: 20px;">
+            <div class="text-center mb-3">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-2" style="width:52px;height:52px;">
+                    <i class="bi bi-intersect fs-3"></i>
+                </div>
+                <h4 class="fw-bold mb-0">MiniCRM & Helpdesk</h4>
+                <small class="text-muted">Đăng nhập để vào hệ thống</small>
+            </div>
+            <div id="authErr" class="alert alert-danger py-2 small d-none"></div>
+            <form onsubmit="handleAuth(event)">
+                <div class="mb-2 d-none" id="regNameWrap">
+                    <label class="form-label small fw-semibold">Họ tên</label>
+                    <input id="authName" class="form-control" placeholder="Nguyễn Văn A" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Email</label>
+                    <input id="authEmail" type="email" class="form-control" required placeholder="son@minicrm.vn" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Mật khẩu</label>
+                    <input id="authPass" type="password" class="form-control" required placeholder="••••••" />
+                </div>
+                <button type="submit" class="btn btn-emerald w-100 py-2 fw-semibold" id="authSubmitBtn">Đăng nhập</button>
+            </form>
+            <div class="d-flex justify-content-between align-items-center mt-3 small">
+                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="fillDemoAuth()">Điền Demo (1 click)</button>
+                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="toggleAuthMode()" id="authToggleBtn">Chưa có tài khoản? Đăng ký</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="top-nav py-2 px-4 mb-4">
+        <div class="container-xl d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 fw-bold fs-5 text-success">
+                    <i class="bi bi-intersect"></i> <span>MiniCRM</span>
+                </div>
+                <div class="d-flex gap-1 ms-2 bg-body-secondary p-1 rounded-pill">
+                    <button class="nav-pill-btn active" id="nav-customers" onclick="switchTab('customers')">
+                        <i class="bi bi-people me-1"></i> Khách hàng
+                    </button>
+                    <button class="nav-pill-btn" id="nav-tickets" onclick="switchTab('tickets')">
+                        <i class="bi bi-ticket-perforated me-1"></i> Ticket Hỗ trợ
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-success rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#custModal">
+                    <i class="bi bi-person-plus"></i> + Khách hàng
+                </button>
+                <button class="btn btn-sm btn-emerald rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#ticketModal">
+                    <i class="bi bi-plus-lg"></i> + Tạo Ticket
+                </button>
+                <button id="themeToggle" class="btn btn-sm btn-outline-secondary rounded-circle" style="width:34px;height:34px;" title="Đổi màu Sáng/Tối">
+                    <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                </button>
+                <span id="userBadge" class="small fw-semibold text-success ms-1"></span>
+                <button onclick="logout()" class="btn btn-sm btn-outline-danger rounded-pill px-3" title="Đăng xuất">
+                    <i class="bi bi-box-arrow-right"></i> Thoát
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-xl pb-5">
+        <!-- Thanh KPI ngang màu Emerald -->
+        <section class="kpi-strip p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div>
+                    <h4 class="fw-bold mb-0">CRM & Helpdesk Workspace</h4>
+                    <small class="opacity-75">Node.js Express REST API • SQLite • Real-time Fetch</small>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="kpi-box"><div class="small opacity-75">Tổng khách hàng</div><div class="fs-2 fw-bold" id="statTotalCust">0</div></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="kpi-box"><div class="small opacity-75">Khách chính thức</div><div class="fs-2 fw-bold" id="statActiveCust">0</div></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="kpi-box"><div class="small opacity-75">Ticket đang mở</div><div class="fs-2 fw-bold" id="statOpenTickets">0</div></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="kpi-box"><div class="small opacity-75">Ticket khẩn cấp</div><div class="fs-2 fw-bold text-warning" id="statHighTickets">0</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Khách hàng (Card Grid 3 cột) -->
+        <section id="tab-customers">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <h5 class="fw-bold mb-0"><i class="bi bi-grid-3x3-gap-fill text-success me-2"></i>Danh bạ Khách hàng</h5>
+                <input id="searchCust" type="text" class="form-control rounded-pill px-3" style="max-width: 300px;" placeholder="Tìm tên, công ty, email..." oninput="loadCustomers()" />
+            </div>
+            <div class="row g-3" id="custGrid"></div>
+        </section>
+
+        <!-- Tab Ticket Hỗ trợ -->
+        <section id="tab-tickets" class="d-none">
+            <div class="card border-0 shadow-sm p-4" style="border-radius:16px;">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-life-preserver text-success me-2"></i>Danh sách Ticket Hỗ trợ</h5>
+                    <select id="filterTicket" class="form-select rounded-pill" style="max-width: 210px;" onchange="loadTickets()">
+                        <option value="ALL">Tất cả trạng thái</option>
+                        <option value="Open">Đang mở (Open)</option>
+                        <option value="InProgress">Đang xử lý</option>
+                        <option value="Resolved">Đã giải quyết</option>
+                    </select>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Vấn đề & Ghi chú</th><th>Khách hàng</th><th>Ưu tiên</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+                        </thead>
+                        <tbody id="ticketTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Thêm Khách hàng -->
+    <div class="modal fade" id="custModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form class="modal-content" onsubmit="createCustomer(event)">
+                <div class="modal-header"><h5 class="modal-title fw-bold">Thêm Khách hàng mới</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label small fw-semibold">Họ tên *</label><input id="cName" class="form-control" required /></div>
+                    <div class="mb-3"><label class="form-label small fw-semibold">Công ty *</label><input id="cCompany" class="form-control" required /></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label small fw-semibold">Email *</label><input id="cEmail" type="email" class="form-control" required /></div>
+                        <div class="col-6"><label class="form-label small fw-semibold">Số điện thoại</label><input id="cPhone" class="form-control" /></div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Giai đoạn</label>
+                        <select id="cStage" class="form-select"><option value="Lead">Lead (Tiềm năng)</option><option value="Prospect">Prospect (Đang tư vấn)</option><option value="Customer">Customer (Khách hàng)</option></select>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-emerald px-4">Lưu khách hàng</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tạo Ticket -->
+    <div class="modal fade" id="ticketModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form class="modal-content" onsubmit="createTicket(event)">
+                <div class="modal-header"><h5 class="modal-title fw-bold">Tạo Ticket Hỗ trợ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label small fw-semibold">Khách hàng *</label><select id="tCustId" class="form-select" required></select></div>
+                    <div class="mb-3"><label class="form-label small fw-semibold">Vấn đề cần hỗ trợ *</label><input id="tTitle" class="form-control" required /></div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Mức độ ưu tiên</label>
+                        <select id="tPriority" class="form-select"><option value="Low">Low (Thấp)</option><option value="Medium" selected>Medium (Trung bình)</option><option value="High">High (Khẩn cấp)</option></select>
+                    </div>
+                    <div><label class="form-label small fw-semibold">Ghi chú</label><textarea id="tNote" class="form-control" rows="2"></textarea></div>
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-emerald px-4">Tạo Ticket</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert">
+            <div class="d-flex"><div class="toast-body" id="toastMsg">Thành công!</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toast = new bootstrap.Toast(document.getElementById('liveToast'));
+        function showToast(msg) { document.getElementById('toastMsg').innerText = msg; toast.show(); }
+
+        function switchTab(tab) {
+            document.getElementById('tab-customers').classList.toggle('d-none', tab !== 'customers');
+            document.getElementById('tab-tickets').classList.toggle('d-none', tab !== 'tickets');
+            document.getElementById('nav-customers').classList.toggle('active', tab === 'customers');
+            document.getElementById('nav-tickets').classList.toggle('active', tab === 'tickets');
+        }
+
+        async function loadStats() {
+            const s = await (await fetch('/api/stats')).json();
+            statTotalCust.innerText = s.totalCustomers;
+            statActiveCust.innerText = s.activeCustomers;
+            statOpenTickets.innerText = s.openTickets;
+            statHighTickets.innerText = s.highPriority;
+        }
+
+        async function loadCustomers() {
+            const q = encodeURIComponent(searchCust.value);
+            const list = await (await fetch(`/api/customers?q=${q}`)).json();
+            custGrid.innerHTML = list.map(c => `
+                <div class="col-md-6 col-lg-4">
+                  <div class="cust-card p-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                          <div class="avatar-circle">${c.name.trim().slice(0, 1).toUpperCase()}</div>
+                          <div>
+                            <div class="fw-bold">${c.name}</div>
+                            <small class="text-success fw-medium">${c.company}</small>
+                          </div>
+                        </div>
+                        <button class="btn btn-sm text-danger border-0 p-0" onclick="deleteCustomer(${c.id})" title="Xóa"><i class="bi bi-trash"></i></button>
+                      </div>
+                      <div class="small text-muted mb-1"><i class="bi bi-envelope me-1"></i>${c.email}</div>
+                      <div class="small text-muted mb-3"><i class="bi bi-telephone me-1"></i>${c.phone || 'Chưa cập nhật'}</div>
+                    </div>
+                    <div class="pt-2 border-top d-flex justify-content-between align-items-center">
+                      <span class="small text-muted">Giai đoạn:</span>
+                      <select class="form-select form-select-sm w-auto rounded-pill" onchange="updateStage(${c.id}, this.value)">
+                        <option value="Lead" ${c.stage === 'Lead' ? 'selected' : ''}>Lead</option>
+                        <option value="Prospect" ${c.stage === 'Prospect' ? 'selected' : ''}>Prospect</option>
+                        <option value="Customer" ${c.stage === 'Customer' ? 'selected' : ''}>Customer</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>`).join('');
+
+            tCustId.innerHTML = list.map(c => `<option value="${c.id}">${c.name} (${c.company})</option>`).join('');
+        }
+
+        async function loadTickets() {
+            const filter = filterTicket.value;
+            let list = await (await fetch('/api/tickets')).json();
+            if (filter !== 'ALL') list = list.filter(t => t.status === filter);
+
+            const prioColor = { High: 'bg-danger', Medium: 'bg-warning text-dark', Low: 'bg-info text-dark' };
+            const stColor = { Open: 'bg-secondary', InProgress: 'bg-primary', Resolved: 'bg-success' };
+
+            ticketTableBody.innerHTML = list.map(t => `
+                <tr>
+                  <td><div class="fw-semibold">${t.title}</div><small class="text-muted">${t.note || ''}</small></td>
+                  <td class="small">${t.customer_name}<br><span class="text-muted">${t.customer_company}</span></td>
+                  <td><span class="badge ${prioColor[t.priority]}">${t.priority}</span></td>
+                  <td><span class="badge ${stColor[t.status]}">${t.status}</span></td>
+                  <td class="text-end">
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" onclick="updateTicket(${t.id}, 'InProgress')">Xử lý</button>
+                      <button class="btn btn-outline-success" onclick="updateTicket(${t.id}, 'Resolved')">Xong</button>
+                      <button class="btn btn-outline-danger" onclick="deleteTicket(${t.id})"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>`).join('');
+        }
+
+        async function createCustomer(e) {
+            e.preventDefault();
+            await fetch('/api/customers', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: cName.value, company: cCompany.value, email: cEmail.value, phone: cPhone.value, stage: cStage.value })
+            });
+            bootstrap.Modal.getInstance(custModal).hide();
+            e.target.reset();
+            showToast('Đã thêm khách hàng mới!');
+            refreshAll();
+        }
+
+        async function updateStage(id, stage) {
+            await fetch(`/api/customers/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stage }) });
+            showToast('Đã cập nhật giai đoạn!');
+            loadStats();
+        }
+
+        async function deleteCustomer(id) {
+            if (!confirm('Xóa khách hàng và các ticket liên quan?')) return;
+            await fetch(`/api/customers/${id}`, { method: 'DELETE' });
+            showToast('Đã xóa khách hàng!');
+            refreshAll();
+        }
+
+        async function createTicket(e) {
+            e.preventDefault();
+            await fetch('/api/tickets', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ customer_id: tCustId.value, title: tTitle.value, priority: tPriority.value, note: tNote.value })
+            });
+            bootstrap.Modal.getInstance(ticketModal).hide();
+            e.target.reset();
+            showToast('Đã tạo Ticket hỗ trợ!');
+            refreshAll();
+        }
+
+        async function updateTicket(id, status) {
+            await fetch(`/api/tickets/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+            showToast('Đã cập nhật trạng thái Ticket!');
+            refreshAll();
+        }
+
+        async function deleteTicket(id) {
+            await fetch(`/api/tickets/${id}`, { method: 'DELETE' });
+            showToast('Đã xóa Ticket!');
+            refreshAll();
+        }
+
+        themeToggle.onclick = () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeIcon.className = isDark ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+        };
+
+        let isRegister = false;
+        function toggleAuthMode() {
+            isRegister = !isRegister;
+            regNameWrap.classList.toggle('d-none', !isRegister);
+            authSubmitBtn.innerText = isRegister ? 'Đăng ký' : 'Đăng nhập';
+            authToggleBtn.innerText = isRegister ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký';
+        }
+        function fillDemoAuth() { authEmail.value = 'son@minicrm.vn'; authPass.value = '123456'; }
+
+        // Tự động gắn Bearer Token vào mọi fetch('/api/...')
+        const origFetch = window.fetch;
+        window.fetch = (url, opts = {}) => {
+            const token = localStorage.getItem('crm_token');
+            if (token && url.startsWith('/api')) {
+                opts.headers = { ...(opts.headers || {}), Authorization: `Bearer ${token}` };
+            }
+            return origFetch(url, opts);
+        };
+
+        async function handleAuth(e) {
+            e.preventDefault();
+            authErr.classList.add('d-none');
+            const res = await origFetch(isRegister ? '/api/register' : '/api/login', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: authName.value, email: authEmail.value, password: authPass.value })
+            });
+            const data = await res.json();
+            if (!res.ok) { authErr.innerText = data.error; authErr.classList.remove('d-none'); return; }
+            localStorage.setItem('crm_token', data.token);
+            localStorage.setItem('crm_user', data.user.name);
+            enterApp();
+        }
+
+        function enterApp() {
+            authOverlay.classList.remove('d-flex');
+            authOverlay.classList.add('d-none');
+            userBadge.innerText = localStorage.getItem('crm_user') || '';
+            refreshAll();
+        }
+
+        function logout() {
+            localStorage.removeItem('crm_token');
+            localStorage.removeItem('crm_user');
+            location.reload();
+        }
+
+        function refreshAll() { loadStats(); loadCustomers(); loadTickets(); }
+        if (localStorage.getItem('crm_token')) enterApp();
+    </script>
+</body>
+</html>
